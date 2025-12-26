@@ -1,0 +1,44 @@
+﻿@model ProductDto
+
+<div class="row rounded border" id="new-form">
+    <form method="post" enctype="multipart/form-data">
+        <div class="row m-2">
+            <label class="text-black">Name</label>
+            <input class="form-control  col-6" asp-for="Name" id="text-block" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="row m-2">
+            <label class="text-black">Brand</label>
+            <input class="form-control  col-6" asp-for="Brand" />
+            <span asp-validation-for="Brand" class="text-danger"></span>
+        </div>
+        <div class="row m-2">
+            <label class="text-black">Category</label>
+            <select class="form-select  col-6" asp-for="Category">
+                <option>Electronics</option>
+                <option>Mobile</option>
+                <option>Laptop</option>
+            </select>
+        </div>
+        <div class="row m-2">
+            <label class="text-black">Description</label>
+            <input class="form-control  col-6" asp-for="Description" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="row m-2">
+            <label class="text-black">Price</label>
+            <input class="form-control col-6" asp-for="Price" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+        <div class="row m-2">
+            <label class="text-black">Image</label>
+            <input class="form-control  col-6" asp-for="ImageFileName" />
+            <span asp-validation-for="ImageFileName" class="text-danger"></span>
+        </div>
+        <div class="row m-2">
+            <button type="submit" class="btn btn-primary col-4 m-auto">Submit</button>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-danger col-4 m-auto" role="button">Cancel</a>
+        </div>
+    </form>
+</div>
+

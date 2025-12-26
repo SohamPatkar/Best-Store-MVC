@@ -1,0 +1,136 @@
+﻿@using Microsoft.AspNetCore.Html
+@model List<Product>
+@{
+    int pageIndex = (int)ViewData["PageIndex"]!;
+    int totalPages = (int)ViewData["TotalPages"]!;
+
+    string deletedProduct = (string)TempData["Deleted-Product"]!;
+
+    string search = (string)ViewData["Search"]!;
+    string columnName = (string)ViewData["Column"]!;
+    string orderBy = (string)ViewData["Order"]!;
+
+    HtmlString getArrow(string column)
+    {
+        if(column != columnName)
+        {
+            return new HtmlString("");
+        }
+
+        if(orderBy == "asc")
+        {
+            return new HtmlString("&#9650;");
+        }
+
+        return new HtmlString("&#9660;");
+    }
+}
+
+<h2 class="text-center mb-2">List of Products</h2>
+<div class="row">
+    <div class="col-6">
+        <a class="btn btn-primary" asp-controller="Products" asp-action="Create">Create Product</a>
+    </div>
+    <form class="d-flex col-6" role="search">
+        <input class="form-control me-2" type="search" name="search" value="@search" placeholder="Search" aria-label="Search" />
+        <button class="btn btn-outline-success" type="submit">Search</button>
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th style="cursor:pointer" onclick="sortTable('Id')">Id @getArrow("Id")</th>
+            <th style="cursor:pointer" onclick="sortTable('Name')">Name @getArrow("Name")</th>
+            <th style="cursor:pointer" onclick="sortTable('Brand')">Brand @getArrow("Brand")</th>
+            <th style="cursor:pointer" onclick="sortTable('Category')">Category @getArrow("Category")</th>
+            <th style="cursor:pointer" onclick="sortTable('Price')">Price @getArrow("Price")</th>
+            <th style="cursor:pointer" onclick="sortTable('CreatedAt')">CreatedAt @getArrow("CreatedAt")</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if(Model.Count == 0)
+        {
+            <tr>
+                No Data found!
+            </tr>
+        }
+        else
+        {
+            foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Brand</td>
+                    <td>@product.Category</td>
+                    <td>@product.Price</td>
+                    <td>@product.CreatedAt</td>
+                    <td><img src="/products/@product.ImageFileName" width="150"></td>
+                    <td style="white-space:nowrap">
+                        <a class="btn btn-primary" asp-controller="Products" asp-action="Edit" asp-route-id="@product.Id">Edit</a>
+                        <a class="btn btn-danger"  asp-controller="Products" asp-action="Delete" asp-route-id="@product.Id" onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@if (deletedProduct != null)
+{
+    <div id="show-text">
+        <strong>
+            @deletedProduct was deleted!
+        </strong>
+    </div>
+}
+
+<nav>
+    <ul class="pagination">
+        @for(int i = 1; i <= totalPages; i++)
+        {
+            string active = "";
+
+            if(i == pageIndex) 
+            { 
+                active = "active"; 
+            }
+
+            <li class="page-item"><a class="page-link @active" asp-route-pageIndex="@i">@i</a></li>
+        }
+    </ul>
+</nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const showDeletedText = document.getElementById("show-text");
+
+        if (showDeletedText) {
+            console.log("Found show-text");
+
+            setTimeout(() => {
+                showDeletedText.style.display = "none";
+                console.log("Hidden");
+            }, 3000);
+        } else {
+            console.log("show-text NOT found");
+        }
+    });
+
+    function sortTable(column){
+        let orderBy = "desc";
+        let currentOrder = "@orderBy"
+        let currentColumn = "@columnName"
+
+        if(currentColumn == column){
+            if(currentOrder == orderBy){
+                orderBy = "asc";
+            }
+            else{
+                orderBy = "desc";
+            }
+        }
+        window.location.href = "?search=@(search)&column=" + column + "&orderBy=" + orderBy;
+    }
+</script>
